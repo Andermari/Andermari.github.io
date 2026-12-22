@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <title>andev</title>
+  <rect width="96" height="96" rx="18" fill="#f6f8f9"/>
+  <path d="M16 14H80V29L47 84H28L60 30H16Z" fill="#12171a"/>
+  <path d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" fill="#e0261b" stroke="#f6f8f9" stroke-width="5" paint-order="stroke"/>
+  <path d="M23 51L11 41" stroke="#12171a" stroke-width="5"/>
+</svg>

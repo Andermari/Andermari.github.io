@@ -3,37 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Sitio personal de Ander García - Backend Developer y entusiasta de proyectos open source.">
-  <title>Ander García - Backend Dev</title>
+  <meta name="description" content="Ander García, desarrollador backend y fullstack. Proyectos open source.">
+  <meta name="theme-color" content="#f6f8f9">
+  <meta property="og:title" content="andev - Ander García">
+  <meta property="og:description" content="Desarrollador backend y fullstack. Proyectos open source.">
+  <meta property="og:type" content="website">
+  <title>andev - Ander García, desarrollador backend y fullstack</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="repos.js" defer></script>
 </head>
 <body>
-  <main class="card">
-    <!-- Para usar una foto: guarda img/avatar.png y cambia este div por
-         <img class="avatar" src="img/avatar.png" alt="Foto de Ander García"> -->
-    <div class="avatar" aria-hidden="true">AG</div>
+  <header class="wrap barra">
+    <a class="marca" href="#inicio" aria-label="andev, inicio">
+      <svg class="siete" viewBox="8 10 82 78" aria-hidden="true">
+        <path d="M16 14H80V29L47 84H28L60 30H16Z" fill="var(--tinta)"/>
+        <path d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" fill="var(--rojo)" stroke="var(--fondo)" stroke-width="5" paint-order="stroke"/>
+        <path d="M23 51L11 41" stroke="var(--tinta)" stroke-width="5"/>
+      </svg>
+      <svg class="nombre" viewBox="0 0 220 64" aria-hidden="true" fill="none" stroke="var(--tinta)" stroke-width="8.5">
+        <circle cx="20" cy="40" r="16"/><path d="M36 20V60"/>
+        <path d="M52 20V60M52 40a16 16 0 0 1 32 0V60"/>
+        <circle cx="114" cy="40" r="16"/><path d="M130 2V60"/>
+        <path d="M142 40H174A16 16 0 1 0 169.3 51.3"/>
+        <path d="M183 20L198.500 55L214 20"/>
+      </svg>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://github.com/Andermari">GitHub</a>
+    </nav>
+  </header>
 
-    <h1>Ander García</h1>
-    <p class="role">Fullstack - Backend Developer · Proyectos Open Source</p>
-    <p class="note">🚧 Este sitio está en construcción. Pronto encontrarás más proyectos y experimentos.</p>
+  <main>
+    <section class="wrap portada" id="inicio">
+      <div class="intro">
+        <h1>Ander García, desarrollador backend y fullstack</h1>
+        <p>Estos son los proyectos que tengo en GitHub.</p>
+        <div class="acciones">
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton claro" href="https://github.com/Andermari">Perfil de GitHub</a>
+        </div>
+      </div>
 
-    <section aria-labelledby="proyectos">
-      <h2 id="proyectos">Proyectos</h2>
-      <ul class="projects">
-        <!-- Para añadir un proyecto, copia este <li> y cambia enlace y textos -->
+      <!-- El logo dibujado sobre su plano -->
+      <svg class="plano" viewBox="-8 -4 112 106" role="img" aria-label="Logo de andev: un 7 cruzado por una cayena, sobre su trazado geométrico">
+        <defs>
+          <pattern id="rejilla" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#d3dade" stroke-width=".3"/></pattern>
+        </defs>
+        <rect width="96" height="96" fill="url(#rejilla)" stroke="#d3dade" stroke-width=".3"/>
+        <g fill="none" stroke="#7d8b93" stroke-width=".35" stroke-dasharray="1.6 1.2">
+          <path d="M-6 14H102M-6 84H102M16 -3V100M80 -3V100"/>
+          <path d="M89 14L41.600 93M69 15L20.700 96"/>
+        </g>
+        <path d="M16 14H80V29L47 84H28L60 30H16Z" fill="var(--tinta)"/>
+        <g class="cayena">
+          <path d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" fill="var(--rojo)" stroke="var(--fondo)" stroke-width="5" paint-order="stroke"/>
+          <path d="M23 51L11 41" stroke="var(--tinta)" stroke-width="5"/>
+        </g>
+        <g fill="var(--fondo)" stroke="#7d8b93" stroke-width=".5">
+          <rect x="14.800" y="12.800" width="2.400" height="2.400"/><rect x="78.800" y="12.800" width="2.400" height="2.400"/>
+          <rect x="78.800" y="27.800" width="2.400" height="2.400"/><rect x="45.800" y="82.800" width="2.400" height="2.400"/>
+          <rect x="26.800" y="82.800" width="2.400" height="2.400"/><rect x="14.800" y="28.800" width="2.400" height="2.400"/>
+        </g>
+      </svg>
+    </section>
+
+    <section class="wrap proyectos" id="proyectos">
+      <h2>Proyectos</h2>
+      <!-- Fichas escritas a mano. repos.js añade debajo los repos públicos que no estén aquí. -->
+      <ul id="lista-repos">
         <li>
-          <a href="https://github.com/Andermari/Curso_Python_0">Curso_Python_0</a>
-          <p>Curso de Cebanc de iniciación a Python.</p>
+          <h3>Exchanger</h3>
+          <div>
+            <p>Laboratorio de trading con cinco agentes coordinados: leen el mercado, analizan, controlan el riesgo, ejecutan y registran. Se maneja desde un panel web local.</p>
+            <p>Compara seis estrategias sobre histórico real y las prueba en vivo con dinero ficticio en Binance Testnet y Alpaca Paper.</p>
+          </div>
+          <span class="dato">Python, SQLite<br>Repo privado</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/HKUDS/Vibe-Trading">Vibe-Trading</a></h3>
+          <div>
+            <p>Agente de investigación y backtesting de mercados. Es un proyecto open source de HKUDS, del que tengo una copia en mi GitHub.</p>
+          </div>
+          <span class="dato">Python<br>Proyecto de HKUDS</span>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Andermari/Curso_Python_0">Curso_Python_0</a></h3>
+          <div>
+            <p>Material y ejercicios del curso de iniciación a Python de Cebanc: strings, estructuras de datos, control de flujo y manejo de errores.</p>
+          </div>
+          <span class="dato">Python<br>Repo público</span>
         </li>
       </ul>
     </section>
 
-    <nav aria-label="Enlaces">
-      <a href="https://github.com/Andermari">GitHub</a>
-      <a href="mailto:ander.g@gmail.com">Contacto</a>
-    </nav>
-
-    <footer>© 2026 Ander García</footer>
+    <section class="contacto" id="contacto">
+      <div class="wrap">
+        <h2>Contacto</h2>
+        <a class="correo" href="mailto:ander.g@gmail.com">ander.g@gmail.com</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="wrap">© 2026 Ander García</footer>
 </body>
 </html>

@@ -1,9 +1,10 @@
-# Web personal de Ander García
+# andev
 
-Página estática en HTML y CSS, sin dependencias ni pasos de compilación.
+Landing de Ander García: [andermari.github.io](https://andermari.github.io)
 
-- **Verla:** abre `index.html` en el navegador.
-- **Añadir un proyecto:** copia un `<li>` de la lista de proyectos en `index.html`.
-- **Poner una foto:** guarda `img/avatar.png` y sigue el comentario que hay encima del avatar en `index.html`.
+HTML, CSS y un script pequeño, sin dependencias ni compilación.
 
-El nombre del repositorio permite publicarla con GitHub Pages en `https://andermari.github.io`.
+- **Proyectos:** las fichas están en `index.html`. `repos.js` añade solos los repos públicos nuevos que no tengan ficha, con la descripción que tengan en GitHub.
+- **Ocultar un repo:** añádelo a `OCULTOS` en `repos.js`.
+- **Verla en local:** `python -m http.server 8123 --bind 127.0.0.1` y abre `http://127.0.0.1:8123`.
+- **Logo:** `logo.svg`, un 7 cruzado por una cayena.
