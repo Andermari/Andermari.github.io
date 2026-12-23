@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo de Exchanger: seis estrategias de trading sobre las mismas 1.000 velas reales de BTC/USDT, con el motivo de cada decisión.">
+  <meta name="theme-color" content="#f2a900">
+  <meta property="og:title" content="Exchanger, de 7 Cayenas">
+  <meta property="og:description" content="Mira cómo decide un laboratorio de trading, vela a vela. Datos reales, dinero ficticio.">
+  <meta property="og:type" content="website">
+  <title>Demo de Exchanger, de 7 Cayenas</title>
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="datos.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <div class="portada">
+    <header class="wrap barra">
+      <a class="marca" href="../" aria-label="7 Cayenas, volver al estante"><img src="../logo.svg" width="52" height="52" alt=""><span aria-hidden="true">cayenas</span></a>
+      <nav aria-label="Principal"><a href="../#indice">Volver al estante</a></nav>
+    </header>
+    <div class="wrap entrada">
+      <h1>Exchanger</h1>
+      <p>Seis estrategias de trading, las mismas 1.000 velas reales de Bitcoin y el motivo de cada decisión. Dale a reproducir y mira cómo trabajan los agentes.</p>
+      <p class="aviso">Es una repetición: el dinero es ficticio y esta página no se conecta a ningún broker.</p>
+    </div>
+  </div>
+
+  <main class="wrap demo">
+    <noscript><p>La demo necesita JavaScript para reproducir la sesión.</p></noscript>
+
+    <section aria-labelledby="t-estrategia">
+      <h2 id="t-estrategia">Elige una estrategia</h2>
+      <div class="estrategias" id="estrategias" role="group" aria-labelledby="t-estrategia"></div>
+      <p class="resumen" id="resumen"></p>
+    </section>
+
+    <section class="mesa" aria-label="Repetición de la sesión">
+      <dl class="cifras">
+        <div><dt>Cuenta de Exchanger</dt><dd id="c-cuenta"></dd></div>
+        <div><dt>Lo mismo, todo en BTC</dt><dd id="c-btc"></dd></div>
+        <div><dt>Posición</dt><dd id="c-posicion"></dd></div>
+        <div><dt>Operaciones cerradas</dt><dd id="c-cierres"></dd></div>
+      </dl>
+
+      <p class="momento"><strong>BTC/USDT, velas de 1 hora</strong><span id="fecha"></span></p>
+      <canvas id="grafico" role="img" aria-label="Velas de BTC/USDT con las compras y ventas de la estrategia"></canvas>
+      <ul class="leyenda-grafico">
+        <li class="l-compra">Compra</li><li class="l-venta">Venta</li><li class="l-entrada">Precio de entrada, con la posición abierta</li>
+      </ul>
+
+      <div class="mandos">
+        <button type="button" class="boton" id="play">Reproducir</button>
+        <button type="button" class="boton hueco" id="siguiente">Siguiente decisión</button>
+        <label class="velocidad">Velocidad
+          <select id="velocidad"><option value="4">Lenta</option><option value="14" selected>Normal</option><option value="60">Rápida</option></select>
+        </label>
+        <label class="avance"><span class="oculto">Vela</span><input type="range" id="vela" min="0" step="1"></label>
+      </div>
+
+      <ol class="agentes" id="agentes"></ol>
+    </section>
+
+    <section aria-labelledby="t-diario">
+      <h2 id="t-diario">Diario de decisiones</h2>
+      <p class="resumen">Todo queda apuntado, también lo que se descarta. Cada orden se ejecuta en la apertura de la vela siguiente a la señal. Lo más reciente, arriba.</p>
+      <ol class="diario" id="diario"></ol>
+    </section>
+
+    <section aria-labelledby="t-resultado">
+      <h2 id="t-resultado">Ninguna gana, y para eso sirve</h2>
+      <p class="resumen">En estas seis semanas Bitcoin cayó un <span id="hold"></span>. Las estrategias pierden mucho menos, pero sobre todo porque casi todo el dinero estuvo sin invertir. Exchanger existe para ver esto antes de poner un euro.</p>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Estrategia</th><th scope="col">Resultado</th><th scope="col">Peor caída</th><th scope="col">Cierres</th><th scope="col">Aciertos</th><th scope="col">Invertido de media</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table></div>
+      <p class="nota">10.000 $ ficticios, 5 % por compra, comisión del 0,1 % y deslizamiento del 0,05 %. Un solo mercado y un solo periodo no demuestran nada sobre el futuro. No es una recomendación de inversión.</p>
+    </section>
+
+    <section aria-labelledby="t-mas">
+      <h2 id="t-mas">Lo que no cabe en una demo</h2>
+      <ul class="mas">
+        <li><strong>En vivo, con dinero ficticio.</strong> Opera con velas en tiempo real en Binance Testnet y Alpaca Paper.</li>
+        <li><strong>Embudo de robustez.</strong> Pasa cada estrategia por cinco filtros seguidos y dice en cuál cae.</li>
+        <li><strong>Frenos.</strong> Límite de pérdida diaria, tope por orden, stop-loss y parada de emergencia.</li>
+        <li><strong>Prueba de suerte.</strong> Sortea 2.000 veces las operaciones para ver si el resultado pudo ser azar.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><p class="pie">Velas de Binance, del <span id="desde"></span> al <span id="hasta"></span>. Decisiones calculadas con el motor de Exchanger. © 2026 7 Cayenas, de Ander García</p></div></footer>
+</body>
+</html>

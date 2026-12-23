@@ -8,6 +8,7 @@ HTML, CSS y dos scripts pequeños, sin dependencias ni compilación.
 - **Picante:** `data-picante` va de 0 a 7 y dice lo hecha que está: 0 es próximamente (lata amarilla), de 1 a 6 está en obras y con 7 se puede usar. El texto sale solo.
 - **`estante.js`:** dibuja las cayenas llenas y vacías y completa la última balda con latas vacías.
 - **`repos.js`:** añade solos los repos públicos nuevos. Su picante sale de un *topic* del repo en GitHub, de `picante-0` a `picante-7`; sin topic, 1.
+- **Demo de Exchanger:** carpeta `exchanger/`. Es una repetición: `datos.js` trae las velas y las decisiones ya calculadas con el motor de Exchanger, y `demo.js` solo las dibuja. Para rehacer `datos.js`, mira la cabecera de `exchanger/generar_datos.py`.
 - **Ocultar un repo:** añádelo a `OCULTOS` en `repos.js`.
 - **Iconos:** se componen en el `<defs>` de `index.html` con una sola pieza, la cayena de píxeles.
 - **Verla en local:** `python -m http.server 8123 --bind 127.0.0.1` y abre `http://127.0.0.1:8123`.
