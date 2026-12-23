@@ -120,7 +120,7 @@ footer .wrap { padding-block: 2.5rem; }
 .glosario summary { min-height: 52px; padding: .75rem 0; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
 .glosario p { padding-bottom: 1.1rem; }
 
-/* Pica, la cayena que explica las cosas */
+/* Kay, la cayena que explica las cosas */
 .pica { display: block; flex: none; shape-rendering: crispEdges; }
 .comentario { display: flex; align-items: center; gap: 1.1rem; min-height: 6rem; margin-top: 1.1rem; padding: .7rem 1.1rem; background: #fff; color: var(--tinta); }
 .comentario .pica { width: 48px; height: 66px; }
@@ -150,6 +150,29 @@ nav [data-guia]:hover { text-decoration: underline; }
 .guia-botones span { margin-left: auto; color: var(--gris); font-size: 1.1rem; }
 .con-guia { padding-bottom: 22rem; } /* para poder subir hasta arriba lo último que se señala */
 
+/* La pregunta de la edad tapa la página entera */
+.sin-edad body { overflow: hidden; }
+.sin-edad body > :not(.edad) { visibility: hidden; }
+.edad { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; padding: 1.5rem; overflow-y: auto; background: var(--pimenton); color: var(--tinta); text-align: center; }
+.edad[hidden] { display: none; }
+.edad:focus { outline: 0; }
+.edad::before, .edad::after { content: ""; margin: auto; } /* centrado que no corta por arriba si falta alto */
+.edad .pica { width: 112px; height: 154px; }
+.edad h1 { margin-top: 1rem; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; }
+.edad p { max-width: 32rem; margin-top: .6rem; font-size: 1.4rem; }
+.edad .edad-nota { font-size: 1.1rem; }
+.edad .guia-botones { justify-content: center; }
+.edad .guia-botones > * { display: inline-flex; align-items: center; min-height: 54px; padding: 0 1.3rem; font-size: 1.25rem; }
+.edad a { border: 2px solid var(--tinta); background: #fff; color: var(--tinta); font-weight: 700; text-decoration: none; }
+@media (max-height: 560px) { .edad .pica { width: 48px; height: 66px; } }
+
+/* El botón de la esquina. Se esconde mientras la visita está abierta */
+.ayuda { position: fixed; z-index: 15; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .7rem; min-height: 64px; padding: .4rem 1rem .4rem .8rem; border: 3px solid var(--tinta); background: #fff; box-shadow: 0 0 0 3px var(--pimenton); color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; }
+.ayuda:hover { background: #ffe3a3; }
+.ayuda .pica { width: 32px; height: 44px; }
+.con-guia .ayuda { display: none; }
+footer { padding-bottom: 6rem; } /* que el botón no tape el pie */
+
 /* Pantalla completa: el gráfico se queda con todo el hueco que sobra */
 .sin-scroll { overflow: hidden; }
 .mesa.completa { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; width: 100%; height: 100dvh; margin: 0; padding: clamp(.8rem, 2vw, 2rem); overflow-y: auto; }
@@ -176,7 +199,7 @@ nav [data-guia]:hover { text-decoration: underline; }
   .agentes li.activo { border-left-color: var(--pimenton); }
   .agentes p { margin-top: 0; }
   .completa .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .completa .agentes { display: none; } /* Pica ya cuenta lo mismo y el gráfico gana sitio */
+  .completa .agentes { display: none; } /* Kay ya cuenta lo mismo y el gráfico gana sitio */
 }
 @media (max-width: 800px) {
   .diario li { grid-template-columns: minmax(0, 1fr) auto; }
@@ -224,13 +247,15 @@ nav [data-guia]:hover { text-decoration: underline; }
   tr.elegida th { background: #ffefcb; }
 
   .guia { right: 0; bottom: 0; width: 100%; max-height: 62dvh; gap: .9rem; padding: 1rem 1.1rem 1.1rem; border-width: 4px 0 0; box-shadow: 0 -4px 0 var(--pimenton); }
+  .ayuda { right: .8rem; bottom: max(.8rem, env(safe-area-inset-bottom)); min-height: 58px; padding: .35rem .8rem; }
+  .ayuda span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* en el móvil, solo Kay */
   .guia .pica { width: 48px; height: 66px; }
   .guia h2 { font-size: 1.5rem; }
   .guia p { font-size: 1.15rem; }
   .guia-botones button { padding: 0 .8rem; }
   .con-guia { padding-bottom: 62dvh; }
 
-  /* A pantalla completa quedan las dos cuentas, el gráfico, Pica y los mandos */
+  /* A pantalla completa quedan las dos cuentas, el gráfico, Kay y los mandos */
   .completa .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
   .completa .cifras div:nth-child(n + 3), .completa .leyenda-grafico, .completa .momento strong, .completa #vibrar, .completa #animar { display: none; }
   .completa .momento { margin-top: .5rem; padding-top: .4rem; }

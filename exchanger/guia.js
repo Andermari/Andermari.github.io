@@ -24,8 +24,12 @@ window.guia = (() => {
     { ver: "resultado", frase: "resultado" },
   ];
 
+  const CADA = 3; // cada cuántos pasos pregunta si quiere seguir
+
   const caja = $("guia"), foco = $("foco"), form = $("guia-form"), campo = $("guia-nombre");
   let paso = -1;        // -1 es la bienvenida; PASOS.length, la despedida
+  let pendiente = 0;    // paso por el que seguir si se deja a medias
+  let objetivo = null;  // la parte de la página que se está señalando
   let volverA = null;   // a quién devolver el foco del teclado al salir
 
   function botones(lista) {
@@ -49,10 +53,10 @@ window.guia = (() => {
     Object.assign(foco.style, { left: `${izquierda + scrollX}px`, top: `${r.top + scrollY - aire}px`, width: `${derecha - izquierda}px`, height: `${r.height + 2 * aire}px` });
   }
 
-  function hablar(clave) {
+  function hablar(clave, datos) {
     const [titulo, texto] = window.FRASES.visita[clave];
-    $("guia-titulo").textContent = decir(titulo);
-    $("guia-texto").textContent = decir(texto);
+    $("guia-titulo").textContent = decir(titulo, datos);
+    $("guia-texto").textContent = decir(texto, datos);
   }
 
   function mostrar(n) {
@@ -65,12 +69,12 @@ window.guia = (() => {
       botones([["Empezar la visita", empezar, "principal"], ["Prefiero ir por libre", salir]]);
     } else if (final) {
       hablar("despedida");
-      botones([["Acepto el reto", () => { salir(); $("estrategias").scrollIntoView({ block: "center" }); $("estrategias").querySelector("button").focus({ preventScroll: true }); }, "principal"], ["Atrás", () => mostrar(n - 1)]]);
+      botones([["A ver cuál", () => { salir(); $("estrategias").scrollIntoView({ block: "center" }); $("estrategias").querySelector("button").focus({ preventScroll: true }); }, "principal"], ["Atrás", () => mostrar(n - 1)]]);
     } else {
       p.al?.();
       hablar(p.frase);
       botones([
-        [n === PASOS.length - 1 ? "Terminar" : "Siguiente", () => mostrar(n + 1), "principal"],
+        [n === PASOS.length - 1 ? "Terminar" : "Siguiente", () => avanzar(n + 1), "principal"],
         p.prueba && [p.prueba[0], () => { if (p.prueba[2]()) p.prueba[1](); }],
         ["Atrás", () => mostrar(n - 1)],
         ["Salir", salir],
@@ -79,21 +83,42 @@ window.guia = (() => {
       cuenta.textContent = `${n + 1} de ${PASOS.length}`;
       $("guia-botones").append(cuenta);
     }
-    const objetivo = bienvenida || final ? null : $(p.ver);
+    objetivo = bienvenida || final ? null : $(p.ver);
     if (objetivo) scrollTo({ top: Math.max(0, objetivo.getBoundingClientRect().top + scrollY - 26), behavior: "instant" });
     senalar(objetivo);
     (bienvenida ? campo : caja).focus({ preventScroll: true });
+  }
+
+  // Tras cada tanda de pasos pregunta antes de continuar, para no cansar
+  function avanzar(n) { n % CADA === 0 && n < PASOS.length ? preguntar("pausa", n) : mostrar(n); }
+
+  // La pregunta va sin señalar nada: «pausa» en mitad de la visita, «retomar» al volver con el botón
+  function preguntar(clave, n) {
+    paso = n;
+    objetivo = null;
+    form.hidden = true;
+    const quedan = PASOS.length - n;
+    hablar(clave, { vistos: n, total: PASOS.length, quedan: quedan === 1 ? "queda 1 parada" : `quedan ${quedan} paradas` });
+    botones([
+      ["Sí, sigue", () => mostrar(n), "principal"],
+      ["Ahora no", salir],
+      clave === "retomar" && ["Empezar de nuevo", () => mostrar(-1)],
+    ]);
+    senalar(null);
+    caja.focus({ preventScroll: true });
   }
 
   function abrir() {
     if (caja.hidden) volverA = document.activeElement;
     caja.hidden = foco.hidden = false;
     document.body.classList.add("con-guia");
-    mostrar(-1);
+    pendiente ? preguntar("retomar", pendiente) : mostrar(-1);
   }
 
   function salir() {
     recordarNombre();
+    pendiente = paso > 0 && paso < PASOS.length ? paso : 0;
+    objetivo = null;
     caja.hidden = foco.hidden = true;
     document.body.classList.remove("con-guia");
     guardar("7c-visita", "1");
@@ -113,8 +138,12 @@ window.guia = (() => {
   document.querySelectorAll("[data-guia]").forEach((b) => b.addEventListener("click", abrir));
   addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !caja.hidden) salir(); });
   // Si algo cambia de tamaño (el diario crece, se gira el móvil), el marco se recoloca
-  new ResizeObserver(() => { if (!caja.hidden && PASOS[paso]) senalar($(PASOS[paso].ver)); }).observe(document.body);
-  addEventListener("DOMContentLoaded", () => { if (!leer("7c-visita")) abrir(); });
+  new ResizeObserver(() => { if (!caja.hidden && objetivo) senalar(objetivo); }).observe(document.body);
+  $("ayuda-texto").textContent = window.FRASES.boton;
+  // La primera vez se abre sola, pero nunca antes de pasar la pregunta de la edad
+  const estreno = () => { if (window.edad.adulto() && !leer("7c-visita")) abrir(); };
+  addEventListener("DOMContentLoaded", estreno);
+  addEventListener("edad:ok", estreno);
 
   return { decir };
 })();

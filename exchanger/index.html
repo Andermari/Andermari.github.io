@@ -12,6 +12,7 @@
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="demo.css">
+  <script src="edad.js"></script>
   <script src="datos.js" defer></script>
   <script src="estrategias.js" defer></script>
   <script src="frases.js" defer></script>
@@ -20,6 +21,14 @@
   <script src="demo.js" defer></script>
 </head>
 <body>
+  <!-- Pregunta de la edad: edad.js la rellena. Mientras está abierta, lo demás no se ve -->
+  <div class="edad" id="edad" role="dialog" aria-modal="true" aria-labelledby="edad-titulo" aria-describedby="edad-texto" tabindex="-1" hidden>
+    <svg class="pica" viewBox="0 0 16 22" aria-hidden="true"><path fill="#d3201f" d="M3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h2v1h-2zM6 7h3v1h-3zM12 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2zM13 8h1v1h-1zM1 9h2v1h-2zM7 9h2v1h-2zM13 9h1v1h-1zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h2v1h-2zM1 11h12v1h-12zM2 12h3v1h-3zM6 12h4v1h-4zM11 12h2v1h-2zM2 13h4v1h-4zM10 13h3v1h-3zM3 14h9v1h-9zM3 15h8v1h-8zM4 16h7v1h-7zM5 17h6v1h-6zM6 18h5v1h-5zM7 19h5v1h-5zM15 19h1v1h-1zM9 20h6v1h-6zM11 21h3v1h-3z"/><path fill="#a91517" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM13 11h2v1h-2zM13 12h1v1h-1zM13 13h1v1h-1zM12 14h1v1h-1zM11 15h2v1h-2zM11 16h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM12 19h1v1h-1z"/><path fill="#0e3a45" d="M6 0h3v1h-3zM5 1h2v1h-2zM5 2h2v1h-2zM3 3h9v1h-9zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z"/><path fill="#fff" d="M3 7h3v1h-3zM9 7h3v1h-3zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM4 10h2v1h-2zM10 10h2v1h-2z"/></svg>
+    <h1 id="edad-titulo"></h1>
+    <p id="edad-texto"></p>
+    <div class="guia-botones" id="edad-botones"></div>
+    <p class="edad-nota" id="edad-nota">De tu edad solo se guarda, en este navegador, que eres mayor de 18. No se envía nada.</p>
+  </div>
   <div class="portada">
     <header class="wrap barra">
       <a class="marca" href="../" aria-label="7 Cayenas, volver al estante"><img src="../logo.svg" width="52" height="52" alt=""><span aria-hidden="true">cayenas</span></a>
@@ -131,6 +140,8 @@
   </main>
 
   <footer><div class="wrap"><p class="pie">Velas de Binance, del <span id="desde"></span> al <span id="hasta"></span>. Decisiones calculadas con el motor de Exchanger. © 2026 7 Cayenas, de Ander García</p></div></footer>
+  <!-- Siempre a mano: abre la visita o la retoma donde se dejó -->
+  <button type="button" class="ayuda" data-guia aria-labelledby="ayuda-texto"><svg class="pica" viewBox="0 0 16 22" aria-hidden="true"><path fill="#d3201f" d="M3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h2v1h-2zM6 7h3v1h-3zM12 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2zM13 8h1v1h-1zM1 9h2v1h-2zM7 9h2v1h-2zM13 9h1v1h-1zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h2v1h-2zM1 11h12v1h-12zM2 12h3v1h-3zM6 12h4v1h-4zM11 12h2v1h-2zM2 13h4v1h-4zM10 13h3v1h-3zM3 14h9v1h-9zM3 15h8v1h-8zM4 16h7v1h-7zM5 17h6v1h-6zM6 18h5v1h-5zM7 19h5v1h-5zM15 19h1v1h-1zM9 20h6v1h-6zM11 21h3v1h-3z"/><path fill="#a91517" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM13 11h2v1h-2zM13 12h1v1h-1zM13 13h1v1h-1zM12 14h1v1h-1zM11 15h2v1h-2zM11 16h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM12 19h1v1h-1z"/><path fill="#0e3a45" d="M6 0h3v1h-3zM5 1h2v1h-2zM5 2h2v1h-2zM3 3h9v1h-9zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z"/><path fill="#fff" d="M3 7h3v1h-3zM9 7h3v1h-3zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM4 10h2v1h-2zM10 10h2v1h-2z"/></svg><span id="ayuda-texto"></span></button>
   <!-- Visita guiada: guia.js la rellena y la mueve -->
   <div class="foco" id="foco" hidden></div>
   <div class="guia" id="guia" role="dialog" aria-labelledby="guia-titulo" aria-describedby="guia-texto" tabindex="-1" hidden>

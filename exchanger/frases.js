@@ -7,6 +7,16 @@
 // Si quieres comillas dentro de una frase, usa « ».
 window.FRASES = {
 
+  // Botón que se queda siempre en la esquina para llamarla
+  boton: "¿Te ayudo?",
+
+  // ---------- Antes de entrar: [título, texto] ----------
+  edad: {
+    pregunta: ["Esto pica un poco", "¿Qué edad tienes?"],
+    // Menores de 18: no entran
+    menor: ["Alto ahí, valiente", "Esto quema y es para mayores de 18. Vuelve cuando los cumplas: yo no caduco."],
+  },
+
   // ---------- Comentarios debajo del gráfico ----------
   comentario: {
     // 1. No tiene nada comprado y no hay señal
@@ -36,9 +46,13 @@ window.FRASES = {
   // ---------- Visita guiada: [título, texto] ----------
   visita: {
     // Primera vez que entra alguien
-    bienvenida: ["Hola, soy Pica", "Te enseño Exchanger en un minuto, sin tecnicismos. ¿Cómo te llamas?"],
+    bienvenida: ["Hola, soy Kay", "Te enseño Exchanger en un minuto, sin tecnicismos. ¿Cómo te llamas?"],
     // Cuando ya sabe el nombre
     vuelve: ["Hola de nuevo{,nombre}", "¿Damos otra vuelta? Si prefieres que te llame de otra manera, cámbialo aquí."],
+    // Pregunta tras cada 3 pasos  -> {vistos} {total} {quedan}
+    pausa: ["¿Seguimos{,nombre}?", "Llevamos {vistos} de {total}: {quedan}. Si prefieres mirar por tu cuenta, estaré en el botón de la esquina."],
+    // Vuelve a llamarla habiendo dejado la visita a medias  -> {vistos} {total} {quedan}
+    retomar: ["¿Por dónde íbamos{,nombre}?", "Dejamos la visita a medias: {quedan}. ¿La terminamos?"],
     estrategias: ["Empieza por aquí{,nombre}", "Son seis maneras distintas de decidir cuándo comprar y cuándo vender. Todas ven las mismas velas, así que puedes compararlas. Toca la que quieras: debajo tienes su ficha, con un dibujo de cómo funciona y cuándo se equivoca."],
     marcador: ["Tu marcador", "A la izquierda, la cuenta de Exchanger, que empezó con 10.000 $ ficticios. Al lado, lo que tendrías si lo hubieras metido todo en Bitcoin. Son los dos números que hay que vigilar."],
     grafico: ["El precio, hora a hora", "Cada barrita es una hora. Blanca, el precio subió; gris, bajó. El triángulo amarillo es una compra y el rojo, una venta."],
@@ -46,6 +60,6 @@ window.FRASES = {
     equipo: ["El equipo", "Míralos trabajar. El Scanner lee la vela y el Analyzer busca la señal. El Risk Manager la deja pasar o la frena. El Executor va hasta la vela y da la orden, y el Recorder lo apunta."],
     diario: ["Nada pasa sin motivo", "Aquí queda escrito por qué se hizo cada cosa y cuánto ganó o perdió. También lo que se descartó. Si algo sale mal, sabrás qué pasó."],
     resultado: ["Y ahora, la verdad{,nombre}", "Las seis, cara a cara. Ninguna ganó en estas semanas, y no lo escondo: descubrirlo aquí es gratis. Descubrirlo con tu dinero, no."],
-    despedida: ["Ya lo tienes{,nombre}", "Exchanger no promete hacerte rico. Hace algo más útil: te dice que no antes de que pongas un euro. Te propongo un reto: prueba las seis y busca un momento en el que alguna vaya ganando. ¿Aguanta hasta el final?"],
+    despedida: ["Ya lo tienes{,nombre}", "Exchanger no promete hacerte rico. Hace algo más útil: te dice que no antes de que pongas un euro. Ahora te toca a ti: ¿cuál de las seis crees que pierde menos?"],
   },
 };

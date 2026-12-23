@@ -143,7 +143,7 @@
     }));
   }
 
-  // Pica cuenta lo que pasa. Aquí se elige la situación; las frases están en frases.js
+  // Kay cuenta lo que pasa. Aquí se elige la situación; las frases están en frases.js
   function comentar(hoy, cierres, abierta) {
     const orden = hoy.find((d) => d.ok);
     let clave, datos = {};
