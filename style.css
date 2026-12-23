@@ -95,11 +95,32 @@ footer h2 { font-size: 2rem; }
 .correo { display: inline-block; margin-top: 1rem; font-size: clamp(1.7rem, 6vw, 5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; text-decoration-color: var(--pimenton); text-decoration-thickness: .07em; overflow-wrap: anywhere; }
 .pie { margin-top: 3.5rem; color: var(--linea); font-size: 1.1rem; }
 
+/* Tableta: una lata por fila, con el texto al lado */
 @media (max-width: 1000px) {
-  .estante { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .app { grid-column: span 2; }
-  .app > :not(.balda) { margin-right: 0; }
-  .libre { grid-column: span 1; }
-  .lata { width: 204px; }
+  .estante { grid-template-columns: 1fr; }
+  .app { display: grid; grid-template-columns: 230px minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 2.5rem; }
+  .app > :not(.balda) { grid-column: 2; margin-right: 0; }
+  .app .boton { justify-self: start; }
+  .balda { grid-row: 1 / span 9; align-self: start; margin-bottom: 0; }
+  .lata { width: 204px; max-width: none; margin-inline: auto; }
+}
+/* Móvil: todo en una columna */
+@media (max-width: 620px) {
+  .barra { padding-block: 1rem; }
+  .marca { font-size: 2.2rem; }
+  .centro { gap: 2rem; padding-block: 1rem 3rem; }
+  .grande { max-width: 340px; }
+  main { padding-block: 3.25rem 3.5rem; }
+  .app { display: block; }
+  .balda { margin-bottom: 1.2rem; }
+  .lata { margin-inline: 0; }
+  .otros { margin-top: 3.5rem; }
+  footer .wrap { padding-block: 3rem 2rem; }
+}
+/* Móvil en horizontal */
+@media (max-height: 500px) and (orientation: landscape) {
+  .centro { padding-block: .5rem 2rem; }
+  .texto h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+  .grande { max-width: 300px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

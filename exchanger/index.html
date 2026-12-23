@@ -13,17 +13,22 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="demo.css">
   <script src="datos.js" defer></script>
+  <script src="estrategias.js" defer></script>
+  <script src="frases.js" defer></script>
+  <script src="bots.js" defer></script>
+  <script src="guia.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body>
   <div class="portada">
     <header class="wrap barra">
       <a class="marca" href="../" aria-label="7 Cayenas, volver al estante"><img src="../logo.svg" width="52" height="52" alt=""><span aria-hidden="true">cayenas</span></a>
-      <nav aria-label="Principal"><a href="../#indice">Volver al estante</a></nav>
+      <nav aria-label="Principal"><button type="button" data-guia>Visita guiada</button><a href="../#indice">Volver al estante</a></nav>
     </header>
     <div class="wrap entrada">
       <h1>Exchanger</h1>
       <p>Seis estrategias de trading, las mismas 1.000 velas reales de Bitcoin y el motivo de cada decisión. Dale a reproducir y mira cómo trabajan los agentes.</p>
+      <button type="button" class="boton" data-guia>Que me lo expliquen</button>
       <p class="aviso">Es una repetición: el dinero es ficticio y esta página no se conecta a ningún broker.</p>
     </div>
   </div>
@@ -34,11 +39,21 @@
     <section aria-labelledby="t-estrategia">
       <h2 id="t-estrategia">Elige una estrategia</h2>
       <div class="estrategias" id="estrategias" role="group" aria-labelledby="t-estrategia"></div>
-      <p class="resumen" id="resumen"></p>
+      <article class="ficha-estrategia" aria-live="polite">
+        <figure>
+          <svg id="esquema" viewBox="0 0 300 150" aria-hidden="true"></svg>
+          <figcaption id="esquema-pie"></figcaption>
+        </figure>
+        <div>
+          <h3 id="ficha-nombre"></h3>
+          <p id="resumen"></p>
+          <dl id="ficha-datos"></dl>
+        </div>
+      </article>
     </section>
 
-    <section class="mesa" aria-label="Repetición de la sesión">
-      <dl class="cifras">
+    <section class="mesa" id="mesa" aria-label="Repetición de la sesión">
+      <dl class="cifras" id="cifras">
         <div><dt>Cuenta de Exchanger</dt><dd id="c-cuenta"></dd></div>
         <div><dt>Lo mismo, todo en BTC</dt><dd id="c-btc"></dd></div>
         <div><dt>Posición</dt><dd id="c-posicion"></dd></div>
@@ -46,17 +61,29 @@
       </dl>
 
       <p class="momento"><strong>BTC/USDT, velas de 1 hora</strong><span id="fecha"></span></p>
+      <div class="taller" id="taller">
       <canvas id="grafico" role="img" aria-label="Velas de BTC/USDT con las compras y ventas de la estrategia"></canvas>
       <ul class="leyenda-grafico">
         <li class="l-compra">Compra</li><li class="l-venta">Venta</li><li class="l-entrada">Precio de entrada, con la posición abierta</li>
       </ul>
+      <ul class="bots" id="bots" aria-hidden="true"></ul>
+      </div>
 
-      <div class="mandos">
+      <div class="comentario">
+        <svg class="pica" viewBox="0 0 16 22" aria-hidden="true"><path fill="#d3201f" d="M3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h2v1h-2zM6 7h3v1h-3zM12 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2zM13 8h1v1h-1zM1 9h2v1h-2zM7 9h2v1h-2zM13 9h1v1h-1zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h2v1h-2zM1 11h12v1h-12zM2 12h3v1h-3zM6 12h4v1h-4zM11 12h2v1h-2zM2 13h4v1h-4zM10 13h3v1h-3zM3 14h9v1h-9zM3 15h8v1h-8zM4 16h7v1h-7zM5 17h6v1h-6zM6 18h5v1h-5zM7 19h5v1h-5zM15 19h1v1h-1zM9 20h6v1h-6zM11 21h3v1h-3z"/><path fill="#a91517" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM13 11h2v1h-2zM13 12h1v1h-1zM13 13h1v1h-1zM12 14h1v1h-1zM11 15h2v1h-2zM11 16h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM12 19h1v1h-1z"/><path fill="#0e3a45" d="M6 0h3v1h-3zM5 1h2v1h-2zM5 2h2v1h-2zM3 3h9v1h-9zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z"/><path fill="#fff" d="M3 7h3v1h-3zM9 7h3v1h-3zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM4 10h2v1h-2zM10 10h2v1h-2z"/></svg>
+        <p id="comentario"></p>
+      </div>
+
+      <div class="mandos" id="mandos">
         <button type="button" class="boton" id="play">Reproducir</button>
         <button type="button" class="boton hueco" id="siguiente">Siguiente decisión</button>
         <label class="velocidad">Velocidad
           <select id="velocidad"><option value="4">Lenta</option><option value="14" selected>Normal</option><option value="60">Rápida</option></select>
         </label>
+        <label class="cual">Estrategia <select id="cual"></select></label>
+        <button type="button" class="boton hueco" id="vibrar" hidden>Vibración</button>
+        <button type="button" class="boton hueco" id="animar">Animación</button>
+        <button type="button" class="boton hueco" id="completa">Pantalla completa</button>
         <label class="avance"><span class="oculto">Vela</span><input type="range" id="vela" min="0" step="1"></label>
       </div>
 
@@ -69,14 +96,26 @@
       <ol class="diario" id="diario"></ol>
     </section>
 
-    <section aria-labelledby="t-resultado">
+    <section aria-labelledby="t-resultado" id="resultado">
       <h2 id="t-resultado">Ninguna gana, y para eso sirve</h2>
       <p class="resumen">En estas seis semanas Bitcoin cayó un <span id="hold"></span>. Las estrategias pierden mucho menos, pero sobre todo porque casi todo el dinero estuvo sin invertir. Exchanger existe para ver esto antes de poner un euro.</p>
-      <div class="tabla"><table>
+      <div class="tabla" role="region" aria-labelledby="t-resultado" tabindex="0"><table>
         <thead><tr><th scope="col">Estrategia</th><th scope="col">Resultado</th><th scope="col">Peor caída</th><th scope="col">Cierres</th><th scope="col">Aciertos</th><th scope="col">Invertido de media</th></tr></thead>
         <tbody id="tabla"></tbody>
       </table></div>
       <p class="nota">10.000 $ ficticios, 5 % por compra, comisión del 0,1 % y deslizamiento del 0,05 %. Un solo mercado y un solo periodo no demuestran nada sobre el futuro. No es una recomendación de inversión.</p>
+    </section>
+
+    <section aria-labelledby="t-glosario">
+      <h2 id="t-glosario">Palabras que salen por aquí</h2>
+      <div class="glosario">
+        <details><summary>Vela</summary><p>Resume lo que hizo el precio en una hora: dónde empezó, dónde acabó y hasta dónde llegó por arriba y por abajo.</p></details>
+        <details><summary>Señal</summary><p>El aviso de que se cumple la regla de la estrategia. Una señal no es una orden: todavía tiene que pasar los límites de riesgo.</p></details>
+        <details><summary>SMA o media móvil</summary><p>El precio medio de las últimas velas. SMA 10 es la media de las 10 últimas y reacciona rápido; SMA 30 va más tranquila.</p></details>
+        <details><summary>Posición</summary><p>Lo que tienes comprado en este momento. «Fuera» significa que todo el dinero está en efectivo.</p></details>
+        <details><summary>Comisión y deslizamiento</summary><p>Lo que cuesta cada operación: la tarifa del broker y la pequeña diferencia entre el precio que ves y el que consigues.</p></details>
+        <details><summary>Peor caída</summary><p>Lo máximo que bajó la cuenta desde su punto más alto. Sirve para saber cuánto habrías tenido que aguantar.</p></details>
+      </div>
     </section>
 
     <section aria-labelledby="t-mas">
@@ -87,9 +126,25 @@
         <li><strong>Frenos.</strong> Límite de pérdida diaria, tope por orden, stop-loss y parada de emergencia.</li>
         <li><strong>Prueba de suerte.</strong> Sortea 2.000 veces las operaciones para ver si el resultado pudo ser azar.</li>
       </ul>
+      <a class="boton" href="mailto:ander.g@gmail.com?subject=Quiero%20probar%20Exchanger">Quiero probar Exchanger</a>
     </section>
   </main>
 
   <footer><div class="wrap"><p class="pie">Velas de Binance, del <span id="desde"></span> al <span id="hasta"></span>. Decisiones calculadas con el motor de Exchanger. © 2026 7 Cayenas, de Ander García</p></div></footer>
+  <!-- Visita guiada: guia.js la rellena y la mueve -->
+  <div class="foco" id="foco" hidden></div>
+  <div class="guia" id="guia" role="dialog" aria-labelledby="guia-titulo" aria-describedby="guia-texto" tabindex="-1" hidden>
+    <svg class="pica" viewBox="0 0 16 22" aria-hidden="true"><path fill="#d3201f" d="M3 4h2v1h-2zM7 4h2v1h-2zM11 4h2v1h-2zM1 5h13v1h-13zM1 6h13v1h-13zM1 7h2v1h-2zM6 7h3v1h-3zM12 7h2v1h-2zM1 8h2v1h-2zM7 8h2v1h-2zM13 8h1v1h-1zM1 9h2v1h-2zM7 9h2v1h-2zM13 9h1v1h-1zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h2v1h-2zM1 11h12v1h-12zM2 12h3v1h-3zM6 12h4v1h-4zM11 12h2v1h-2zM2 13h4v1h-4zM10 13h3v1h-3zM3 14h9v1h-9zM3 15h8v1h-8zM4 16h7v1h-7zM5 17h6v1h-6zM6 18h5v1h-5zM7 19h5v1h-5zM15 19h1v1h-1zM9 20h6v1h-6zM11 21h3v1h-3z"/><path fill="#a91517" d="M14 5h1v1h-1zM14 6h1v1h-1zM14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM13 11h2v1h-2zM13 12h1v1h-1zM13 13h1v1h-1zM12 14h1v1h-1zM11 15h2v1h-2zM11 16h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM12 19h1v1h-1z"/><path fill="#0e3a45" d="M6 0h3v1h-3zM5 1h2v1h-2zM5 2h2v1h-2zM3 3h9v1h-9zM2 4h1v1h-1zM5 4h2v1h-2zM9 4h2v1h-2zM13 4h1v1h-1zM4 8h2v1h-2zM10 8h2v1h-2zM4 9h2v1h-2zM10 9h2v1h-2zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z"/><path fill="#fff" d="M3 7h3v1h-3zM9 7h3v1h-3zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM4 10h2v1h-2zM10 10h2v1h-2z"/></svg>
+    <div class="guia-cuerpo">
+      <h2 id="guia-titulo"></h2>
+      <p id="guia-texto"></p>
+      <form id="guia-form" hidden>
+        <label for="guia-nombre">Tu nombre</label>
+        <input id="guia-nombre" type="text" maxlength="24" autocomplete="given-name">
+        <p class="guia-nota">Se queda en este navegador. No se envía a ningún sitio.</p>
+      </form>
+      <div class="guia-botones" id="guia-botones"></div>
+    </div>
+  </div>
 </body>
 </html>

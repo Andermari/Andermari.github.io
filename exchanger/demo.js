@@ -34,6 +34,23 @@
     return abierta;
   }
 
+  /* ---------- Bots ---------- */
+  let pendiente = null;       // decisión cuya marca aún no se ha dibujado
+  let puntoDe = () => null;   // dónde cae la vela n dentro del lienzo; lo fija dibujar()
+
+  async function contarDecision(d) {
+    pendiente = d.ok ? d : null;
+    dibujar();
+    await window.bots.contar(d, () => {
+      const p = puntoDe(d), r = lienzo.getBoundingClientRect();
+      return { x: r.left + p.x, y: r.top + p.y };
+    }, () => { pendiente = null; dibujar(); avisar(d); }, Number($("velocidad").value) > 4 ? 0.6 : 1);
+  }
+  function soltarBots() {
+    window.bots.cancelar();
+    pendiente = null;
+  }
+
   /* ---------- Gráfico ---------- */
   const lienzo = $("grafico");
   const ctx = lienzo.getContext("2d");
@@ -60,6 +77,8 @@
     const paso = (ancho - margen) / caben;
     const X = (n) => (n - primera + 0.5) * paso;
     const Y = (p) => (max - p) / (max - min) * (alto - pie);
+
+    puntoDe = (d) => ({ x: X(d.i), y: d.lado === "buy" ? Y(D.velas[d.i][3]) + 30 : Y(D.velas[d.i][2]) - 30 });
 
     // Rejilla y precios
     const bruto = (max - min) / 5, base = 10 ** Math.floor(Math.log10(bruto));
@@ -96,7 +115,7 @@
     }
     // Compras y ventas
     for (const d of e.diario) {
-      if (!d.ok || d.i < primera || d.i > i) continue;
+      if (!d.ok || d.i < primera || d.i > i || d === pendiente) continue; // la marca pendiente la pone el Executor al llegar
       const compra = d.lado === "buy", v = D.velas[d.i];
       const y = compra ? Y(v[3]) + 8 : Y(v[2]) - 8, s = compra ? 1 : -1;
       ctx.fillStyle = compra ? COLOR.compra : COLOR.venta;
@@ -122,6 +141,28 @@
       cabeza.append(fuerte, em); li.append(cabeza, p);
       return li;
     }));
+  }
+
+  // Pica cuenta lo que pasa. Aquí se elige la situación; las frases están en frases.js
+  function comentar(hoy, cierres, abierta) {
+    const orden = hoy.find((d) => d.ok);
+    let clave, datos = {};
+    if (i >= TOTAL - 1) {
+      const saldo = e.equity[i] - D.capital;
+      clave = !e.diario.length ? "finSinOperar" : saldo < 0 ? "finPerdiendo" : "finGanando";
+      datos = { saldo: dinero(Math.abs(saldo)), operaciones: numero(cierres.length) };
+    } else if (orden?.lado === "buy") {
+      clave = "compra"; datos = { importe: dinero(orden.cant * orden.precio) };
+    } else if (orden) {
+      clave = orden.pnl > 0 ? "ventaGanando" : "ventaPerdiendo"; datos = { importe: dinero(Math.abs(orden.pnl), 2) };
+    } else if (hoy.length) {
+      clave = hoy[0].lado === "sell" ? "frenaVenta" : "frenaCompra";
+    } else if (abierta) {
+      clave = D.velas[i][4] >= abierta.precio ? "dentroGanando" : "dentroPerdiendo"; datos = { precio: dinero(abierta.precio) };
+    } else {
+      clave = "esperando";
+    }
+    $("comentario").textContent = window.guia.decir(window.FRASES.comentario[clave], datos);
   }
 
   let apuntadas = -1;
@@ -164,42 +205,119 @@
     $("vela").value = i;
     $("vela").setAttribute("aria-valuetext", `Vela ${i + 1} de ${TOTAL}, ${fecha(i)}`);
     $("siguiente").disabled = !e.diario.some((d) => d.i > i);
-    pintarAgentes(pasadas.filter((d) => d.i === i));
+    const hoy = pasadas.filter((d) => d.i === i);
+    pintarAgentes(hoy);
+    comentar(hoy, cierres, abierta);
     pintarDiario(pasadas);
     dibujar();
   }
 
+  /* ---------- Vibración: un toque al comprar y otro distinto al vender ---------- */
+  // Solo en móviles que la permiten (Android). Safari en iPhone no la ofrece a las webs.
+  const puedeVibrar = "vibrate" in navigator && matchMedia("(pointer: coarse)").matches;
+  const recordado = (() => { try { return localStorage.getItem("7c-vibrar"); } catch { return null; } })();
+  let vibra = puedeVibrar && (recordado ? recordado === "si" : !matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function avisar(d) {
+    if (vibra && d?.ok) navigator.vibrate(d.lado === "buy" ? 40 : d.pnl > 0 ? [35, 60, 35] : 140);
+  }
+  function pintarVibrar() {
+    $("vibrar").textContent = vibra ? "Vibración: sí" : "Vibración: no";
+    $("vibrar").setAttribute("aria-pressed", vibra);
+  }
+
+  /* ---------- Pantalla completa ---------- */
+  // Si el navegador no la permite (iPhone), la mesa ocupa toda la ventana con CSS.
+  const mesa = $("mesa");
+  function pintarCompleta(si) {
+    mesa.classList.toggle("completa", si);
+    document.documentElement.classList.toggle("sin-scroll", si);
+    $("completa").textContent = si ? "Salir" : "Pantalla completa";
+    dibujar();
+  }
+  async function alternarCompleta() {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (mesa.classList.contains("completa")) return pintarCompleta(false);
+    pintarCompleta(true);
+    try { await mesa.requestFullscreen({ navigationUI: "hide" }); } catch { /* se queda la versión con CSS */ }
+  }
+  document.addEventListener("fullscreenchange", () => pintarCompleta(Boolean(document.fullscreenElement)));
+  addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !document.fullscreenElement && mesa.classList.contains("completa")) pintarCompleta(false); });
+
   /* ---------- Reproducción ---------- */
+  function pintarAnimar() {
+    $("animar").textContent = window.bots.activo() ? "Animación: sí" : "Animación: no";
+    $("animar").setAttribute("aria-pressed", window.bots.activo());
+  }
+
   function parar() {
+    window.bots.trabajando(false);
     cancelAnimationFrame(reloj);
     reloj = 0;
     $("play").textContent = i >= TOTAL - 1 ? "Repetir" : "Reproducir";
   }
   function cuadro(ahora) {
-    resto += Math.min(0.25, (ahora - previo) / 1000) * Number($("velocidad").value);
+    resto += Math.min(0.25, Math.max(0, ahora - previo) / 1000) * Number($("velocidad").value);
     previo = ahora;
     const avanza = Math.floor(resto);
     if (avanza) {
       resto -= avanza;
-      i = Math.min(TOTAL - 1, i + avanza);
+      const antes = i, hasta = Math.min(TOTAL - 1, i + avanza), d = e.diario.find((x) => x.i > antes && x.i <= hasta);
+      // Al llegar a una decisión, el tiempo se para mientras los bots la cuentan. A velocidad rápida
+      // no: se acumularían y la animación iría por detrás de los datos.
+      if (d && window.bots.puede() && Number($("velocidad").value) < 60) {
+        i = d.i;
+        pendiente = d.ok ? d : null;
+        pintar();
+        window.bots.trabajando(false);
+        const mia = (reloj = -1 - Math.random()); // sigue «en marcha», pero sin cuadros
+        contarDecision(d).then(() => { if (reloj === mia) seguir(); });
+        return;
+      }
+      i = hasta;
       pintar();
+      avisar(e.diario.filter((x) => x.ok && x.i > antes && x.i <= i).at(-1));
     }
     if (i >= TOTAL - 1) return parar();
     reloj = requestAnimationFrame(cuadro);
   }
+  function seguir() {
+    if (i >= TOTAL - 1) return parar();
+    previo = performance.now(); resto = 0;
+    window.bots.trabajando(true);
+    reloj = requestAnimationFrame(cuadro);
+  }
   function arrancar() {
     if (i >= TOTAL - 1) i = 0;
-    previo = performance.now(); resto = 0;
     $("play").textContent = "Pausar";
-    reloj = requestAnimationFrame(cuadro);
+    seguir();
+  }
+
+  // La ficha de la estrategia: los textos y el dibujo están en estrategias.js
+  function pintarFicha() {
+    const f = window.ESTRATEGIAS[e.clave], m = e.m;
+    $("ficha-nombre").textContent = e.nombre;
+    $("resumen").textContent = f.idea;
+    $("esquema").innerHTML = f.dibujo;
+    $("esquema-pie").textContent = f.pie;
+    const aqui = m.closed_trades
+      ? `Pierde un ${numero(Math.abs(m.return_pct), 2)}\u00a0%. Cierra ${numero(m.closed_trades)} operaciones y gana en el ${numero(m.win_rate_pct)}\u00a0%.`
+      : "No opera ni una vez: en Bitcoin apenas hay huecos.";
+    $("ficha-datos").replaceChildren(...[["Compra cuando", f.compra], ["Vende cuando", f.vende], ["Le va bien", f.bien], ["Se equivoca", f.mal], ["En esta demo", aqui]].map(([nombre, texto]) => {
+      const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = nombre; dd.textContent = texto; div.append(dt, dd);
+      return div;
+    }));
   }
 
   function elegir(nueva) {
+    soltarBots();
     e = nueva;
     apuntadas = -1;
+    $("cual").value = e.clave;
     document.querySelectorAll("#estrategias button").forEach((b, n) => b.setAttribute("aria-pressed", D.estrategias[n] === e));
     document.querySelectorAll("#tabla tr").forEach((f) => f.classList.toggle("elegida", f.dataset.clave === e.clave));
-    $("resumen").textContent = e.resumen;
+    pintarFicha();
     pintar();
   }
 
@@ -210,6 +328,19 @@
     b.addEventListener("click", () => elegir(s));
     return b;
   }));
+  $("cual").append(...D.estrategias.map((s) => new Option(s.nombre, s.clave)));
+  $("cual").addEventListener("change", (ev) => elegir(D.estrategias.find((s) => s.clave === ev.target.value)));
+  $("completa").addEventListener("click", alternarCompleta);
+  $("vibrar").hidden = !puedeVibrar;
+  $("vibrar").addEventListener("click", () => {
+    vibra = !vibra;
+    try { localStorage.setItem("7c-vibrar", vibra ? "si" : "no"); } catch { /* no se recuerda */ }
+    if (vibra) navigator.vibrate(40);
+    pintarVibrar();
+  });
+  pintarVibrar();
+  $("animar").addEventListener("click", () => { window.bots.alternar(); if (!window.bots.activo()) { pendiente = null; dibujar(); } else if (reloj) window.bots.trabajando(true); pintarAnimar(); });
+  pintarAnimar();
   $("tabla").append(...D.estrategias.slice().sort((a, b) => b.m.return_pct - a.m.return_pct).map((s) => {
     const fila = document.createElement("tr"), sin = s.m.closed_trades === 0;
     fila.dataset.clave = s.clave;
@@ -221,20 +352,23 @@
     ].map((t) => { const td = document.createElement("td"); td.textContent = t; return td; }));
     return fila;
   }));
-  $("hold").textContent = `${numero(Math.abs(D.estrategias[0].m.buy_hold_pct))} %`;
+  $("hold").textContent = `${numero(Math.abs(D.estrategias[0].m.buy_hold_pct))}\u00a0%`;
   $("desde").textContent = fecha(0, diaLargo);
   $("hasta").textContent = fecha(TOTAL - 1, diaLargo);
   $("vela").max = TOTAL - 1;
 
-  $("play").addEventListener("click", () => (reloj ? parar() : arrancar()));
+  $("play").addEventListener("click", () => { const iba = reloj; soltarBots(); if (iba) { parar(); dibujar(); } else arrancar(); });
   $("siguiente").addEventListener("click", () => {
     const d = e.diario.find((x) => x.i > i);
+    soltarBots();
     if (d) i = d.i;
-    parar(); pintar();
+    parar();
+    if (d && window.bots.puede()) { pendiente = d.ok ? d : null; pintar(); contarDecision(d); } else { pintar(); avisar(d); }
   });
-  $("vela").addEventListener("input", (ev) => { i = Number(ev.target.value); parar(); pintar(); });
+  $("vela").addEventListener("input", (ev) => { soltarBots(); i = Number(ev.target.value); parar(); pintar(); });
   new ResizeObserver(dibujar).observe(lienzo);
   document.fonts.ready.then(dibujar);
+  addEventListener("guia:nombre", pintar);
 
   // Empieza parada en una compra, con velas suficientes para llenar el gráfico
   i = (e.diario.find((d) => d.ok && d.lado === "buy" && d.i > 150) ?? { i: 150 }).i;
