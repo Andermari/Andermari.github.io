@@ -3,110 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ander García, desarrollador backend y fullstack. Proyectos open source.">
-  <meta name="theme-color" content="#f6f8f9">
+  <meta name="description" content="Ander García, desarrollador backend y fullstack. Índice de todo lo que desarrolla.">
+  <meta name="theme-color" content="#e0261b">
   <meta property="og:title" content="andev - Ander García">
-  <meta property="og:description" content="Desarrollador backend y fullstack. Proyectos open source.">
+  <meta property="og:description" content="Índice de todo lo que desarrolla Ander García, backend y fullstack.">
   <meta property="og:type" content="website">
   <title>andev - Ander García, desarrollador backend y fullstack</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="corona.js" defer></script>
   <script src="repos.js" defer></script>
 </head>
 <body>
-  <header class="wrap barra">
-    <a class="marca" href="#inicio" aria-label="andev, inicio">
-      <svg class="siete" viewBox="8 10 82 78" aria-hidden="true">
-        <path d="M16 14H80V29L47 84H28L60 30H16Z" fill="var(--tinta)"/>
-        <path d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" fill="var(--rojo)" stroke="var(--fondo)" stroke-width="5" paint-order="stroke"/>
-        <path d="M23 51L11 41" stroke="var(--tinta)" stroke-width="5"/>
-      </svg>
-      <svg class="nombre" viewBox="0 0 220 64" aria-hidden="true" fill="none" stroke="var(--tinta)" stroke-width="8.5">
-        <circle cx="20" cy="40" r="16"/><path d="M36 20V60"/>
-        <path d="M52 20V60M52 40a16 16 0 0 1 32 0V60"/>
-        <circle cx="114" cy="40" r="16"/><path d="M130 2V60"/>
-        <path d="M142 40H174A16 16 0 1 0 169.3 51.3"/>
-        <path d="M183 20L198.500 55L214 20"/>
-      </svg>
-    </a>
-    <nav aria-label="Principal">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
-      <a href="https://github.com/Andermari">GitHub</a>
-    </nav>
-  </header>
+  <!-- Piezas de la marca: se dibujan una vez y se reutilizan con <use> -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <path id="siete" d="M16 14H80V29L47 84H28L60 30H16Z"/>
+      <path id="cayena" d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" stroke-width="5" paint-order="stroke"/>
+      <path id="rabo" d="M21.4 52.9L24.6 49.1L12.6 39.1L9.4 42.9Z"/>
+      <!-- Una cayena colocada abajo del círculo; corona.js la repite siete veces girándola -->
+      <g id="gajo" transform="translate(150 253) rotate(11.8) translate(-51 -55)"><use href="#rabo"/><use href="#cayena"/></g>
+      <!-- Iconos de las aplicaciones: siempre la misma pieza, girada, repetida o escalada -->
+      <g id="pieza" transform="translate(-49 -51)"><use href="#cayena"/><use href="#rabo"/></g>
+      <use id="icono-cayena" href="#pieza" transform="translate(48 48) scale(.92)"/>
+      <g id="icono-cambiar"><use href="#pieza" transform="translate(48 32) rotate(8) scale(.92)"/><use href="#pieza" transform="translate(48 64) rotate(188) scale(.92)"/></g>
+      <use id="siete-centro" href="#siete" transform="translate(150 150) scale(1.35) translate(-48 -49)"/>
+    </defs>
+  </svg>
 
-  <main>
-    <section class="wrap portada" id="inicio">
-      <div class="intro">
-        <h1>Ander García, desarrollador backend y fullstack</h1>
-        <p>Estos son los proyectos que tengo en GitHub.</p>
-        <div class="acciones">
-          <a class="boton" href="#proyectos">Ver proyectos</a>
-          <a class="boton claro" href="https://github.com/Andermari">Perfil de GitHub</a>
+  <div class="portada" id="inicio">
+    <div class="wrap">
+      <header class="barra">
+        <a class="marca" href="#inicio" aria-label="andev, inicio">
+          <svg class="simbolo" viewBox="8 10 82 78" aria-hidden="true"><use href="#siete" fill="#12171a"/><use href="#rabo" fill="#12171a"/><use href="#cayena" fill="#fff" stroke="#e0261b"/></svg>
+          <svg class="nombre" viewBox="0 0 220 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5">
+            <circle cx="20" cy="40" r="16"/><path d="M36 20V60"/>
+            <path d="M52 20V60M52 40a16 16 0 0 1 32 0V60"/>
+            <circle cx="114" cy="40" r="16"/><path d="M130 2V60"/>
+            <path d="M142 40H174A16 16 0 1 0 169.3 51.3"/>
+            <path d="M183 20L198.500 55L214 20"/>
+          </svg>
+        </a>
+        <nav aria-label="Principal">
+          <a href="#indice">Índice</a>
+          <a href="#contacto">Contacto</a>
+          <a href="https://github.com/Andermari">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="centro">
+        <div class="texto">
+          <div>
+            <h1>Todo lo que desarrollo parte de aquí</h1>
+            <p>Soy Ander García, desarrollador backend y fullstack. Cada cayena es una aplicación: toca una y gira.</p>
+          </div>
+          <div class="elegido" id="elegido" aria-live="polite">
+            <h2>Exchanger</h2>
+            <p class="situacion">En obras</p>
+            <p class="resumen">Laboratorio de trading con cinco agentes coordinados y un panel web local.</p>
+            <a class="boton" href="#exchanger">Ver en el índice</a>
+          </div>
+        </div>
+        <div class="corona">
+          <svg viewBox="25 25 250 250" aria-hidden="true"><use href="#siete-centro" fill="#12171a"/></svg>
+          <div class="giro" id="giro"></div>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- El logo dibujado sobre su plano -->
-      <svg class="plano" viewBox="-8 -4 112 106" role="img" aria-label="Logo de andev: un 7 cruzado por una cayena, sobre su trazado geométrico">
-        <defs>
-          <pattern id="rejilla" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#d3dade" stroke-width=".3"/></pattern>
-        </defs>
-        <rect width="96" height="96" fill="url(#rejilla)" stroke="#d3dade" stroke-width=".3"/>
-        <g fill="none" stroke="#7d8b93" stroke-width=".35" stroke-dasharray="1.6 1.2">
-          <path d="M-6 14H102M-6 84H102M16 -3V100M80 -3V100"/>
-          <path d="M89 14L41.600 93M69 15L20.700 96"/>
-        </g>
-        <path d="M16 14H80V29L47 84H28L60 30H16Z" fill="var(--tinta)"/>
-        <g class="cayena">
-          <path d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" fill="var(--rojo)" stroke="var(--fondo)" stroke-width="5" paint-order="stroke"/>
-          <path d="M23 51L11 41" stroke="var(--tinta)" stroke-width="5"/>
-        </g>
-        <g fill="var(--fondo)" stroke="#7d8b93" stroke-width=".5">
-          <rect x="14.800" y="12.800" width="2.400" height="2.400"/><rect x="78.800" y="12.800" width="2.400" height="2.400"/>
-          <rect x="78.800" y="27.800" width="2.400" height="2.400"/><rect x="45.800" y="82.800" width="2.400" height="2.400"/>
-          <rect x="26.800" y="82.800" width="2.400" height="2.400"/><rect x="14.800" y="28.800" width="2.400" height="2.400"/>
-        </g>
-      </svg>
-    </section>
+  <main class="wrap indice" id="indice">
+    <h2>Índice</h2>
+    <ul class="leyenda" aria-label="Qué significa cada color">
+      <li data-estado="idea">Idea</li>
+      <li data-estado="obras">En obras</li>
+      <li data-estado="encendida">Encendida, se puede usar</li>
+    </ul>
 
-    <section class="wrap proyectos" id="proyectos">
-      <h2>Proyectos</h2>
-      <!-- Fichas escritas a mano. repos.js añade debajo los repos públicos que no estén aquí. -->
-      <ul id="lista-repos">
-        <li>
+    <!-- Cada .app ocupa una cayena, en este orden.
+         data-estado: idea, obras o encendida. data-corto: el texto de la portada.
+         repos.js añade detrás los repos públicos que no estén aquí y corona.js, los huecos libres. -->
+    <div class="apps" id="apps">
+      <article class="app destacada" id="exchanger" data-estado="obras" data-corto="Laboratorio de trading con cinco agentes coordinados y un panel web local.">
+        <svg class="icono" viewBox="0 0 96 96" aria-hidden="true"><rect x="1" y="1" width="94" height="94" rx="20"/><use href="#icono-cambiar"/></svg>
+        <div>
           <h3>Exchanger</h3>
-          <div>
-            <p>Laboratorio de trading con cinco agentes coordinados: leen el mercado, analizan, controlan el riesgo, ejecutan y registran. Se maneja desde un panel web local.</p>
-            <p>Compara seis estrategias sobre histórico real y las prueba en vivo con dinero ficticio en Binance Testnet y Alpaca Paper.</p>
-          </div>
-          <span class="dato">Python, SQLite<br>Repo privado</span>
-        </li>
-        <li>
-          <h3><a href="https://github.com/HKUDS/Vibe-Trading">Vibe-Trading</a></h3>
-          <div>
-            <p>Agente de investigación y backtesting de mercados. Es un proyecto open source de HKUDS, del que tengo una copia en mi GitHub.</p>
-          </div>
-          <span class="dato">Python<br>Proyecto de HKUDS</span>
-        </li>
-        <li>
-          <h3><a href="https://github.com/Andermari/Curso_Python_0">Curso_Python_0</a></h3>
-          <div>
-            <p>Material y ejercicios del curso de iniciación a Python de Cebanc: strings, estructuras de datos, control de flujo y manejo de errores.</p>
-          </div>
-          <span class="dato">Python<br>Repo público</span>
-        </li>
-      </ul>
-    </section>
+          <p class="situacion">En obras</p>
+          <p>Laboratorio de trading con cinco agentes coordinados: leen el mercado, analizan, controlan el riesgo, ejecutan y registran.</p>
+          <p>Compara estrategias sobre histórico real y las prueba en vivo con dinero ficticio en Binance Testnet y Alpaca Paper.</p>
+          <p class="dato">Python, SQLite. Repo privado.</p>
+        </div>
+      </article>
+    </div>
 
-    <section class="contacto" id="contacto">
-      <div class="wrap">
-        <h2>Contacto</h2>
-        <a class="correo" href="mailto:ander.g@gmail.com">ander.g@gmail.com</a>
-      </div>
-    </section>
+    <h2 class="menor">De otros, en mi GitHub</h2>
+    <div class="otros">
+      <article>
+        <h3><a href="https://github.com/HKUDS/Vibe-Trading">Vibe-Trading</a></h3>
+        <div><p>Agente de investigación y backtesting de mercados, open source.</p></div>
+        <p class="dato">Python<br>Proyecto de HKUDS</p>
+      </article>
+    </div>
   </main>
 
-  <footer class="wrap">© 2026 Ander García</footer>
+  <footer id="contacto">
+    <div class="wrap">
+      <h2>Contacto</h2>
+      <a class="correo" href="mailto:ander.g@gmail.com">ander.g@gmail.com</a>
+      <p class="pie">© 2026 Ander García</p>
+    </div>
+  </footer>
 </body>
 </html>
