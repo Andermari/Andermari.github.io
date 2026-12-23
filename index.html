@@ -3,115 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ander García, desarrollador backend y fullstack. Índice de todo lo que desarrolla.">
-  <meta name="theme-color" content="#e0261b">
-  <meta property="og:title" content="andev - Ander García">
-  <meta property="og:description" content="Índice de todo lo que desarrolla Ander García, backend y fullstack.">
+  <meta name="description" content="7 Cayenas: aplicaciones pequeñas que pican. El índice de microaplicaciones de Ander García.">
+  <meta name="theme-color" content="#f2a900">
+  <meta property="og:title" content="7 Cayenas">
+  <meta property="og:description" content="Aplicaciones pequeñas que pican. El índice de microaplicaciones de Ander García.">
   <meta property="og:type" content="website">
-  <title>andev - Ander García, desarrollador backend y fullstack</title>
+  <title>7 Cayenas, aplicaciones pequeñas que pican</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script src="corona.js" defer></script>
+  <script src="estante.js" defer></script>
   <script src="repos.js" defer></script>
 </head>
 <body>
   <!-- Piezas de la marca: se dibujan una vez y se reutilizan con <use> -->
   <svg class="defs" width="0" height="0" aria-hidden="true">
     <defs>
+      <!-- El 7, liso -->
       <path id="siete" d="M16 14H80V29L47 84H28L60 30H16Z"/>
-      <path id="cayena" d="M20 50C22 43 32 44 40 47C54 52 72 50 87 36C85 56 65 65 44 63C31 62 18 61 20 50Z" stroke-width="5" paint-order="stroke"/>
-      <path id="rabo" d="M21.4 52.9L24.6 49.1L12.6 39.1L9.4 42.9Z"/>
-      <!-- Una cayena colocada abajo del círculo; corona.js la repite siete veces girándola -->
-      <g id="gajo" transform="translate(150 253) rotate(11.8) translate(-51 -55)"><use href="#rabo"/><use href="#cayena"/></g>
-      <!-- Iconos de las aplicaciones: siempre la misma pieza, girada, repetida o escalada -->
-      <g id="pieza" transform="translate(-49 -51)"><use href="#cayena"/><use href="#rabo"/></g>
-      <use id="icono-cayena" href="#pieza" transform="translate(48 48) scale(.92)"/>
-      <g id="icono-cambiar"><use href="#pieza" transform="translate(48 32) rotate(8) scale(.92)"/><use href="#pieza" transform="translate(48 64) rotate(188) scale(.92)"/></g>
-      <use id="siete-centro" href="#siete" transform="translate(150 150) scale(1.35) translate(-48 -49)"/>
+      <!-- La cayena en píxeles: una rejilla de 27 x 10 -->
+      <path id="cuerpo-px" d="M24 1h2v1h-2zM23 2h3v1h-3zM5 3h5v1h-5zM21 3h4v1h-4zM4 4h21v1h-21zM4 5h20v1h-20zM4 6h19v1h-19zM5 7h16v1h-16zM7 8h12v1h-12z"/>
+      <path id="rabo-px" d="M1 1h1v1h-1zM1 2h3v1h-3zM2 3h3v1h-3zM3 4h1v1h-1z"/>
+      <path id="vacia-px" d="M1 1h1v1h-1zM24 1h2v1h-2zM1 2h3v1h-3zM23 2h1v1h-1zM25 2h1v1h-1zM2 3h1v1h-1zM4 3h6v1h-6zM21 3h2v1h-2zM24 3h1v1h-1zM3 4h1v1h-1zM10 4h11v1h-11zM24 4h1v1h-1zM4 5h1v1h-1zM23 5h1v1h-1zM4 6h1v1h-1zM21 6h2v1h-2zM5 7h2v1h-2zM19 7h2v1h-2zM7 8h12v1h-12z"/>
+      <!-- Logo: la cayena, con un borde del color del fondo, cruza el 7 -->
+      <g id="simbolo">
+        <use href="#siete" class="tinta"/>
+        <g transform="translate(8 36) scale(3)"><use href="#cuerpo-px" class="halo"/><use href="#cuerpo-px" class="rojo"/><use href="#rabo-px" class="tinta"/></g>
+      </g>
+      <g id="llena"><use href="#cuerpo-px" class="rojo"/><use href="#rabo-px" class="tinta"/></g>
+      <!-- Lata en píxeles, 44 x 57. El color del bote lo pone la clase de la aplicación -->
+      <g id="lata">
+        <path class="bote" d="M1 8h1v1h-1zM42 8h1v1h-1zM1 9h3v1h-3zM40 9h3v1h-3zM1 10h5v1h-5zM38 10h5v1h-5zM1 11h9v1h-9zM34 11h9v1h-9zM1 12h42v1h-42zM1 13h42v1h-42zM1 14h42v1h-42zM1 15h42v1h-42zM2 16h40v1h-40zM4 17h36v1h-36zM6 18h32v1h-32zM10 19h24v1h-24zM1 43h1v1h-1zM42 43h1v1h-1zM1 44h3v1h-3zM40 44h3v1h-3zM1 45h5v1h-5zM38 45h5v1h-5zM1 46h9v1h-9zM34 46h9v1h-9zM1 47h42v1h-42zM1 48h42v1h-42zM1 49h42v1h-42zM1 50h42v1h-42zM2 51h40v1h-40zM4 52h36v1h-36zM6 53h32v1h-32zM10 54h24v1h-24z"/><path class="sombra" d="M42 8h1v1h-1zM40 9h3v1h-3zM38 10h5v1h-5zM34 11h9v1h-9zM34 12h9v1h-9zM34 13h9v1h-9zM34 14h9v1h-9zM34 15h9v1h-9zM34 16h8v1h-8zM34 17h6v1h-6zM34 18h4v1h-4zM42 43h1v1h-1zM40 44h3v1h-3zM38 45h5v1h-5zM34 46h9v1h-9zM34 47h9v1h-9zM34 48h9v1h-9zM34 49h9v1h-9zM34 50h9v1h-9zM34 51h8v1h-8zM34 52h6v1h-6zM34 53h4v1h-4z"/><path class="luz" d="M5 15h1v1h-1zM5 16h1v1h-1zM5 17h1v1h-1zM5 45h1v1h-1zM5 46h1v1h-1zM5 47h1v1h-1zM5 48h1v1h-1zM5 49h1v1h-1zM5 50h1v1h-1zM5 51h1v1h-1zM5 52h1v1h-1z"/>
+        <path class="etiqueta" d="M1 16h1v1h-1zM42 16h1v1h-1zM1 17h3v1h-3zM40 17h3v1h-3zM1 18h5v1h-5zM38 18h5v1h-5zM1 19h9v1h-9zM34 19h9v1h-9zM1 20h42v1h-42zM1 21h42v1h-42zM1 22h42v1h-42zM1 23h42v1h-42zM1 24h42v1h-42zM1 25h42v1h-42zM1 26h42v1h-42zM1 27h42v1h-42zM1 28h42v1h-42zM1 29h42v1h-42zM1 30h42v1h-42zM1 31h42v1h-42zM1 32h42v1h-42zM1 33h42v1h-42zM1 34h42v1h-42zM1 35h42v1h-42zM1 36h42v1h-42zM1 37h42v1h-42zM1 38h42v1h-42zM1 39h42v1h-42zM1 40h42v1h-42zM1 41h42v1h-42zM1 42h42v1h-42zM2 43h40v1h-40zM4 44h36v1h-36zM6 45h32v1h-32zM10 46h24v1h-24z"/><path class="etiqueta-sombra" d="M42 16h1v1h-1zM40 17h3v1h-3zM38 18h5v1h-5zM34 19h9v1h-9zM34 20h9v1h-9zM34 21h9v1h-9zM34 22h9v1h-9zM34 23h9v1h-9zM34 24h9v1h-9zM34 25h9v1h-9zM34 26h9v1h-9zM34 27h9v1h-9zM34 28h9v1h-9zM34 29h9v1h-9zM34 30h9v1h-9zM34 31h9v1h-9zM34 32h9v1h-9zM34 33h9v1h-9zM34 34h9v1h-9zM34 35h9v1h-9zM34 36h9v1h-9zM34 37h9v1h-9zM34 38h9v1h-9zM34 39h9v1h-9zM34 40h9v1h-9zM34 41h9v1h-9zM34 42h9v1h-9zM34 43h8v1h-8zM34 44h6v1h-6zM34 45h4v1h-4z"/>
+        <path class="tinta" d="M10 1h24v1h-24zM6 2h32v1h-32zM4 3h36v1h-36zM2 4h40v1h-40zM1 5h42v1h-42zM1 6h42v1h-42zM1 7h42v1h-42zM2 8h40v1h-40zM4 9h36v1h-36zM6 10h32v1h-32zM10 11h24v1h-24z"/><path class="pimenton" d="M12 3h20v1h-20zM8 4h4v1h-4zM32 4h4v1h-4zM6 5h2v1h-2zM36 5h2v1h-2zM5 6h2v1h-2zM37 6h2v1h-2zM6 7h2v1h-2zM36 7h2v1h-2zM8 8h4v1h-4zM32 8h4v1h-4zM12 9h20v1h-20z"/><path class="tinta" d="M10 1h24v1h-24zM6 2h4v1h-4zM34 2h4v1h-4zM4 3h2v1h-2zM38 3h2v1h-2zM2 4h2v1h-2zM40 4h2v1h-2zM1 5h1v1h-1zM42 5h1v1h-1zM1 6h1v1h-1zM42 6h1v1h-1zM1 7h1v1h-1zM42 7h1v1h-1zM1 8h1v1h-1zM42 8h1v1h-1zM1 9h1v1h-1zM42 9h1v1h-1zM1 10h1v1h-1zM42 10h1v1h-1zM1 11h1v1h-1zM42 11h1v1h-1zM1 12h1v1h-1zM42 12h1v1h-1zM1 13h1v1h-1zM42 13h1v1h-1zM1 14h1v1h-1zM42 14h1v1h-1zM1 15h1v1h-1zM42 15h1v1h-1zM1 16h1v1h-1zM42 16h1v1h-1zM1 17h1v1h-1zM42 17h1v1h-1zM1 18h1v1h-1zM42 18h1v1h-1zM1 19h1v1h-1zM42 19h1v1h-1zM1 20h1v1h-1zM42 20h1v1h-1zM1 21h1v1h-1zM42 21h1v1h-1zM1 22h1v1h-1zM42 22h1v1h-1zM1 23h1v1h-1zM42 23h1v1h-1zM1 24h1v1h-1zM42 24h1v1h-1zM1 25h1v1h-1zM42 25h1v1h-1zM1 26h1v1h-1zM42 26h1v1h-1zM1 27h1v1h-1zM42 27h1v1h-1zM1 28h1v1h-1zM42 28h1v1h-1zM1 29h1v1h-1zM42 29h1v1h-1zM1 30h1v1h-1zM42 30h1v1h-1zM1 31h1v1h-1zM42 31h1v1h-1zM1 32h1v1h-1zM42 32h1v1h-1zM1 33h1v1h-1zM42 33h1v1h-1zM1 34h1v1h-1zM42 34h1v1h-1zM1 35h1v1h-1zM42 35h1v1h-1zM1 36h1v1h-1zM42 36h1v1h-1zM1 37h1v1h-1zM42 37h1v1h-1zM1 38h1v1h-1zM42 38h1v1h-1zM1 39h1v1h-1zM42 39h1v1h-1zM1 40h1v1h-1zM42 40h1v1h-1zM1 41h1v1h-1zM42 41h1v1h-1zM1 42h1v1h-1zM42 42h1v1h-1zM1 43h1v1h-1zM42 43h1v1h-1zM1 44h1v1h-1zM42 44h1v1h-1zM1 45h1v1h-1zM42 45h1v1h-1zM1 46h1v1h-1zM42 46h1v1h-1zM1 47h1v1h-1zM42 47h1v1h-1zM1 48h1v1h-1zM42 48h1v1h-1zM1 49h1v1h-1zM42 49h1v1h-1zM1 50h1v1h-1zM42 50h1v1h-1zM2 51h2v1h-2zM40 51h2v1h-2zM4 52h2v1h-2zM38 52h2v1h-2zM6 53h4v1h-4zM34 53h4v1h-4zM10 54h24v1h-24z"/>
+      </g>
+      <path id="lata-vacia" d="M10 1h24v1h-24zM6 2h4v1h-4zM34 2h4v1h-4zM4 3h2v1h-2zM38 3h2v1h-2zM2 4h2v1h-2zM40 4h2v1h-2zM1 5h1v1h-1zM42 5h1v1h-1zM1 6h1v1h-1zM42 6h1v1h-1zM1 7h1v1h-1zM42 7h1v1h-1zM1 8h3v1h-3zM40 8h3v1h-3zM1 9h1v1h-1zM4 9h2v1h-2zM38 9h2v1h-2zM42 9h1v1h-1zM1 10h1v1h-1zM6 10h4v1h-4zM34 10h4v1h-4zM42 10h1v1h-1zM1 11h1v1h-1zM10 11h24v1h-24zM42 11h1v1h-1zM1 12h1v1h-1zM42 12h1v1h-1zM1 13h1v1h-1zM42 13h1v1h-1zM1 14h1v1h-1zM42 14h1v1h-1zM1 15h1v1h-1zM42 15h1v1h-1zM1 16h1v1h-1zM42 16h1v1h-1zM1 17h1v1h-1zM42 17h1v1h-1zM1 18h1v1h-1zM42 18h1v1h-1zM1 19h1v1h-1zM42 19h1v1h-1zM1 20h1v1h-1zM42 20h1v1h-1zM1 21h1v1h-1zM42 21h1v1h-1zM1 22h1v1h-1zM42 22h1v1h-1zM1 23h1v1h-1zM42 23h1v1h-1zM1 24h1v1h-1zM42 24h1v1h-1zM1 25h1v1h-1zM42 25h1v1h-1zM1 26h1v1h-1zM42 26h1v1h-1zM1 27h1v1h-1zM42 27h1v1h-1zM1 28h1v1h-1zM42 28h1v1h-1zM1 29h1v1h-1zM42 29h1v1h-1zM1 30h1v1h-1zM42 30h1v1h-1zM1 31h1v1h-1zM42 31h1v1h-1zM1 32h1v1h-1zM42 32h1v1h-1zM1 33h1v1h-1zM42 33h1v1h-1zM1 34h1v1h-1zM42 34h1v1h-1zM1 35h1v1h-1zM42 35h1v1h-1zM1 36h1v1h-1zM42 36h1v1h-1zM1 37h1v1h-1zM42 37h1v1h-1zM1 38h1v1h-1zM42 38h1v1h-1zM1 39h1v1h-1zM42 39h1v1h-1zM1 40h1v1h-1zM42 40h1v1h-1zM1 41h1v1h-1zM42 41h1v1h-1zM1 42h1v1h-1zM42 42h1v1h-1zM1 43h1v1h-1zM42 43h1v1h-1zM1 44h1v1h-1zM42 44h1v1h-1zM1 45h1v1h-1zM42 45h1v1h-1zM1 46h1v1h-1zM42 46h1v1h-1zM1 47h1v1h-1zM42 47h1v1h-1zM1 48h1v1h-1zM42 48h1v1h-1zM1 49h1v1h-1zM42 49h1v1h-1zM1 50h1v1h-1zM42 50h1v1h-1zM2 51h2v1h-2zM40 51h2v1h-2zM4 52h2v1h-2zM38 52h2v1h-2zM6 53h4v1h-4zM34 53h4v1h-4zM10 54h24v1h-24z"/>
+      <!-- Iconos de las etiquetas: colocados sobre la lata -->
+      <g id="icono-cambiar"><use href="#llena" transform="translate(9 22)"/><use href="#llena" transform="translate(35 43) rotate(180)"/></g>
+      <g id="icono-sin-rostro"><path class="tinta" d="M16 36h12v1h-12zM15 37h14v1h-14zM14 38h16v1h-16zM13 39h18v1h-18zM12 40h20v1h-20zM12 41h20v1h-20zM11 42h22v1h-22z"/><path class="tinta" d="M20 21h4v1h-4zM18 22h2v1h-2zM24 22h2v1h-2zM17 23h1v1h-1zM26 23h1v1h-1zM17 24h1v1h-1zM26 24h1v1h-1zM16 25h1v1h-1zM27 25h1v1h-1zM16 26h1v1h-1zM27 26h1v1h-1zM16 27h1v1h-1zM27 27h1v1h-1zM16 28h1v1h-1zM27 28h1v1h-1zM16 29h1v1h-1zM27 29h1v1h-1zM16 30h1v1h-1zM27 30h1v1h-1zM17 31h1v1h-1zM26 31h1v1h-1zM17 32h1v1h-1zM26 32h1v1h-1zM18 33h2v1h-2zM24 33h2v1h-2zM20 34h4v1h-4z"/></g>
+      <g id="icono-banco"><path class="rojo" d="M20 22h4v1h-4zM18 23h8v1h-8zM16 24h12v1h-12zM14 25h16v1h-16zM12 26h20v1h-20zM10 27h24v1h-24z"/><path class="tinta" d="M10 28h24v1h-24zM12 30h3v1h-3zM18 30h2v1h-2zM24 30h2v1h-2zM29 30h3v1h-3zM12 31h3v1h-3zM18 31h2v1h-2zM24 31h2v1h-2zM29 31h3v1h-3zM12 32h3v1h-3zM18 32h2v1h-2zM24 32h2v1h-2zM29 32h3v1h-3zM12 33h3v1h-3zM18 33h2v1h-2zM24 33h2v1h-2zM29 33h3v1h-3zM12 34h3v1h-3zM18 34h2v1h-2zM24 34h2v1h-2zM29 34h3v1h-3zM12 35h3v1h-3zM18 35h2v1h-2zM24 35h2v1h-2zM29 35h3v1h-3zM12 36h3v1h-3zM18 36h2v1h-2zM24 36h2v1h-2zM29 36h3v1h-3zM12 37h3v1h-3zM18 37h2v1h-2zM24 37h2v1h-2zM29 37h3v1h-3zM12 38h3v1h-3zM18 38h2v1h-2zM24 38h2v1h-2zM29 38h3v1h-3zM10 40h24v1h-24zM10 41h24v1h-24z"/></g>
+      <use id="icono-cayena" href="#llena" transform="translate(8 28)"/>
     </defs>
   </svg>
 
   <div class="portada" id="inicio">
-    <div class="wrap">
-      <header class="barra">
-        <a class="marca" href="#inicio" aria-label="andev, inicio">
-          <svg class="simbolo" viewBox="8 10 82 78" aria-hidden="true"><use href="#siete" fill="#12171a"/><use href="#rabo" fill="#12171a"/><use href="#cayena" fill="#fff" stroke="#e0261b"/></svg>
-          <svg class="nombre" viewBox="0 0 220 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5">
-            <circle cx="20" cy="40" r="16"/><path d="M36 20V60"/>
-            <path d="M52 20V60M52 40a16 16 0 0 1 32 0V60"/>
-            <circle cx="114" cy="40" r="16"/><path d="M130 2V60"/>
-            <path d="M142 40H174A16 16 0 1 0 169.3 51.3"/>
-            <path d="M183 20L198.500 55L214 20"/>
-          </svg>
-        </a>
-        <nav aria-label="Principal">
-          <a href="#indice">Índice</a>
-          <a href="#contacto">Contacto</a>
-          <a href="https://github.com/Andermari">GitHub</a>
-        </nav>
-      </header>
-
-      <div class="centro">
-        <div class="texto">
-          <div>
-            <h1>Todo lo que desarrollo parte de aquí</h1>
-            <p>Soy Ander García, desarrollador backend y fullstack. Cada cayena es una aplicación: toca una y gira.</p>
-          </div>
-          <div class="elegido" id="elegido" aria-live="polite">
-            <h2>Exchanger</h2>
-            <p class="situacion">En obras</p>
-            <p class="resumen">Laboratorio de trading con cinco agentes coordinados y un panel web local.</p>
-            <a class="boton" href="#exchanger">Ver en el índice</a>
-          </div>
-        </div>
-        <div class="corona">
-          <svg viewBox="25 25 250 250" aria-hidden="true"><use href="#siete-centro" fill="#12171a"/></svg>
-          <div class="giro" id="giro"></div>
-        </div>
+    <header class="wrap barra">
+      <a class="marca" href="#inicio" aria-label="7 Cayenas, inicio">
+        <svg viewBox="6 12 82 74" aria-hidden="true"><use href="#simbolo"/></svg>
+        <span aria-hidden="true">cayenas</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#indice">Índice</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://github.com/Andermari">GitHub</a>
+      </nav>
+    </header>
+    <div class="wrap centro">
+      <div class="texto">
+        <h1>Aplicaciones pequeñas que pican</h1>
+        <p>El índice de microaplicaciones de Ander García, desarrollador backend y fullstack.</p>
+        <a class="boton" href="#indice">Ver el estante</a>
       </div>
+      <svg class="grande" viewBox="6 12 84 74" role="img" aria-label="Un 7 cruzado por una cayena de píxeles"><use href="#simbolo"/></svg>
     </div>
   </div>
 
-  <main class="wrap indice" id="indice">
-    <h2>Índice</h2>
-    <ul class="leyenda" aria-label="Qué significa cada color">
-      <li data-estado="idea">Idea</li>
-      <li data-estado="obras">En obras</li>
-      <li data-estado="encendida">Encendida, se puede usar</li>
-    </ul>
+  <main id="indice">
+    <div class="wrap">
+      <h2>En el estante</h2>
+      <p class="clave">Cuantas más cayenas llenas, más hecha está. Con las siete, ya se puede usar.</p>
+    </div>
 
-    <!-- Cada .app ocupa una cayena, en este orden.
-         data-estado: idea, obras o encendida. data-corto: el texto de la portada.
-         repos.js añade detrás los repos públicos que no estén aquí y corona.js, los huecos libres. -->
-    <div class="apps" id="apps">
-      <article class="app destacada" id="exchanger" data-estado="obras" data-corto="Laboratorio de trading con cinco agentes coordinados y un panel web local.">
-        <svg class="icono" viewBox="0 0 96 96" aria-hidden="true"><rect x="1" y="1" width="94" height="94" rx="20"/><use href="#icono-cambiar"/></svg>
-        <div>
-          <h3>Exchanger</h3>
-          <p class="situacion">En obras</p>
-          <p>Laboratorio de trading con cinco agentes coordinados: leen el mercado, analizan, controlan el riesgo, ejecutan y registran.</p>
-          <p>Compara estrategias sobre histórico real y las prueba en vivo con dinero ficticio en Binance Testnet y Alpaca Paper.</p>
-          <p class="dato">Python, SQLite. Repo privado.</p>
-        </div>
+    <!-- Cada .app es una lata. data-picante va de 0 (próximamente) a 7 (se puede usar).
+         estante.js dibuja las cayenas y las latas vacías; repos.js añade los repos públicos que no estén aquí. -->
+    <div class="wrap estante" id="apps">
+      <article class="app" id="exchanger" data-picante="5">
+        <div class="balda"><svg class="lata" viewBox="0 0 44 57" aria-hidden="true"><use href="#lata"/><use href="#icono-cambiar"/></svg></div>
+        <h3>Exchanger</h3>
+        <p>Laboratorio de trading con cinco agentes coordinados: leen el mercado, analizan, controlan el riesgo, ejecutan y registran.</p>
+        <p>Compara estrategias sobre histórico real y las prueba en vivo con dinero ficticio en Binance Testnet y Alpaca Paper.</p>
+        <p class="dato">Python, SQLite. Repo privado.</p>
+      </article>
+      <article class="app" id="canal-sin-rostro" data-picante="0">
+        <div class="balda"><svg class="lata" viewBox="0 0 44 57" aria-hidden="true"><use href="#lata"/><use href="#icono-sin-rostro"/></svg></div>
+        <h3>Canal sin rostro</h3>
+        <p>Un canal de YouTube en el que nadie sale en cámara: guion, voz y montaje.</p>
+        <p class="dato">Vídeo.</p>
+      </article>
+      <article class="app" id="info-bancaria" data-picante="0">
+        <div class="balda"><svg class="lata" viewBox="0 0 44 57" aria-hidden="true"><use href="#lata"/><use href="#icono-banco"/></svg></div>
+        <h3>Info bancaria</h3>
+        <p>La información de los bancos en España, reunida en un solo sitio y fácil de comparar.</p>
+        <p class="dato">SaaS.</p>
       </article>
     </div>
 
-    <h2 class="menor">De otros, en mi GitHub</h2>
-    <div class="otros">
+    <section class="wrap otros">
+      <h2>De otros, en mi GitHub</h2>
       <article>
         <h3><a href="https://github.com/HKUDS/Vibe-Trading">Vibe-Trading</a></h3>
-        <div><p>Agente de investigación y backtesting de mercados, open source.</p></div>
-        <p class="dato">Python<br>Proyecto de HKUDS</p>
+        <p>Agente de investigación y backtesting de mercados, open source.</p>
+        <p class="dato">Python. Proyecto de HKUDS.</p>
       </article>
-    </div>
+    </section>
   </main>
 
   <footer id="contacto">
     <div class="wrap">
       <h2>Contacto</h2>
       <a class="correo" href="mailto:ander.g@gmail.com">ander.g@gmail.com</a>
-      <p class="pie">© 2026 Ander García</p>
+      <p class="pie">© 2026 7 Cayenas, de Ander García</p>
     </div>
   </footer>
 </body>

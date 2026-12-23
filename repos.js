@@ -2,13 +2,11 @@
 const USUARIO = "Andermari";
 const OCULTOS = [`${USUARIO}.github.io`, "Curso_Python_0"];
 
-// El estado se pone en GitHub, en los "topics" del repo: idea, en-obras o encendida.
-// Sin topic, sale en obras.
-function estadoDe(repo) {
-  const temas = repo.topics ?? [];
-  if (temas.includes("encendida")) return ["encendida", "Encendida"];
-  if (temas.includes("idea")) return ["idea", "Idea"];
-  return ["obras", "En obras"];
+// El picante se pone en GitHub, en los "topics" del repo: picante-0 a picante-7.
+// Sin topic, sale con una cayena.
+function picanteDe(repo) {
+  const tema = (repo.topics ?? []).find((t) => /^picante-[0-7]$/.test(t));
+  return tema ? tema.at(-1) : "1";
 }
 
 function parrafo(clase, texto) {
@@ -19,13 +17,11 @@ function parrafo(clase, texto) {
 }
 
 function crearApp(repo) {
-  const [estado, situacion] = estadoDe(repo);
   const app = document.createElement("article");
   app.className = "app";
   app.id = `repo-${repo.name}`;
-  app.dataset.estado = estado;
-  app.dataset.corto = repo.description || "";
-  app.innerHTML = '<svg class="icono" viewBox="0 0 96 96" aria-hidden="true"><rect x="1" y="1" width="94" height="94" rx="20"/><use href="#icono-cayena"/></svg>';
+  app.dataset.picante = picanteDe(repo);
+  app.innerHTML = '<div class="balda"><svg class="lata" viewBox="0 0 44 57" aria-hidden="true"><use href="#lata"/><use href="#icono-cayena"/></svg></div>';
 
   const titulo = document.createElement("h3");
   const enlace = document.createElement("a");
@@ -33,7 +29,7 @@ function crearApp(repo) {
   enlace.textContent = repo.name;
   titulo.append(enlace);
 
-  app.append(titulo, parrafo("situacion", situacion));
+  app.append(titulo);
   if (repo.description) app.append(parrafo("", repo.description));
   if (repo.language) app.append(parrafo("dato", `${repo.language}. Repo público.`));
   return app;
@@ -46,7 +42,7 @@ async function cargar() {
   const nuevos = (await respuesta.json()).filter(
     (r) => !r.fork && !r.archived && !OCULTOS.includes(r.name) && !yaEstan.includes(r.name));
   document.getElementById("apps").append(...nuevos.map(crearApp));
-  if (nuevos.length) refrescar(); // corona.js: enciende las cayenas nuevas
+  if (nuevos.length) refrescar(); // estante.js: les pone sus cayenas
 }
 
 cargar().catch((error) => console.warn("No se pudieron cargar los repos:", error.message));
